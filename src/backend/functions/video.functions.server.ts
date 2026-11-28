@@ -275,7 +275,7 @@ Create exactly these sections in plain text with headings:
 2) Key takeaways and important concepts.
 3) Notes: concise study notes that capture the main points.
 4) Flashcards: at least 6 question-answer pairs based on the video content.
-5) Mind map: a text-based mind map or outline showing the main idea and supporting subtopics.
+5) Mind map: create 5-8 concept-to-supporting-idea branches from this video's content. Put each branch on its own line in the format "Main concept: supporting idea".
 6) Four quiz questions and answers to test understanding.
 
 If the transcript contains unrelated UI text or metadata, ignore that and summarize only the spoken video content.

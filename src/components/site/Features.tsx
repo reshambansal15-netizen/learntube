@@ -74,18 +74,18 @@ function parseMindMapFromSummary(summary: string | null) {
   if (!summary) return [];
 
   const normalized = summary.replace(/\r/g, "");
-  const mindMapSectionMatch = normalized.match(/Mind map\s*:\s*([\s\S]*?)(?:\n\nFour quiz questions|$)/i);
+  const mindMapSectionMatch = normalized.match(/(?:^|\n)\s*(?:\d+[.)]\s*)?Mind map\s*:\s*([\s\S]*?)(?=\n\s*(?:\d+[.)]\s*)?Four quiz questions\b|$)/i);
   const section = mindMapSectionMatch?.[1] ?? normalized;
 
   const lines = section
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .filter((line) => !/^Mind map:/i.test(line));
+    .filter((line) => !/^\s*(?:\d+[.)]\s*)?Mind map:/i.test(line));
 
   const nodes = lines
     .map((line) => line.replace(/^[-*•]\s*/, "").replace(/^\d+[.)]\s*/, ""))
-    .map((line) => line.replace(/\s*[-–:>]+\s*/, "::"))
+    .map((line) => line.replace(/\s*(?:->|→|—|–|:| - )\s*/, "::"))
     .filter(Boolean)
     .slice(0, 10);
 
@@ -272,13 +272,12 @@ export function Features({ generatedNotes }: { generatedNotes: string | null }) 
                       <div className="rounded-[20px] border border-[var(--accent-cyan)]/20 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.18),transparent_55%),linear-gradient(135deg,rgba(120,119,198,0.12),transparent_70%)] p-3 shadow-inner">
                         <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-cyan)]">Mind map</div>
                         <div className="mt-2 flex flex-wrap gap-2">
-                          {mindMap.slice(0, 4).map((node, index) => (
-                            <span
-                              key={`${node.parent}-${index}`}
-                              className="rounded-full border border-white/20 bg-background/70 px-2.5 py-1 text-xs font-medium text-foreground"
-                            >
-                              {node.parent}
-                            </span>
+                          {mindMap.slice(0, 3).map((node, index) => (
+                            <div key={`${node.parent}-${index}`} className="rounded-xl border border-white/20 bg-background/70 px-2.5 py-1.5 text-xs">
+                              <span className="font-semibold text-foreground">{node.parent}</span>
+                              <span className="mx-1.5 text-[var(--accent-cyan)]">→</span>
+                              <span className="text-muted-foreground">{node.child}</span>
+                            </div>
                           ))}
                         </div>
                       </div>
