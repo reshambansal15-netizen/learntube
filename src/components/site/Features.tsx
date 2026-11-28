@@ -29,7 +29,7 @@ function parseFlashcardsFromSummary(summary: string | null) {
   if (!summary) return [];
 
   const normalized = summary.replace(/\r/g, "");
-  const flashcardsSectionMatch = normalized.match(/Flashcards\s*:\s*([\s\S]*?)(?:\n\nMind map:|\n\nFour quiz questions|$)/i);
+  const flashcardsSectionMatch = normalized.match(/(?:^|\n)\s*(?:\d+[.)]\s*)?Flashcards\s*:\s*([\s\S]*?)(?=\n\s*(?:\d+[.)]\s*)?(?:Mind map|Four quiz questions)\b|$)/i);
   const section = flashcardsSectionMatch?.[1] ?? normalized;
 
   const cards: Array<{ question: string; answer: string }> = [];
@@ -245,10 +245,14 @@ export function Features({ generatedNotes }: { generatedNotes: string | null }) 
                 <div className="mt-3 space-y-3">
                   {flashcards.length > 0 ? (
                     <>
-                      <div className="rounded-2xl border border-[var(--brand)]/20 bg-gradient-to-br from-[color-mix(in_oklab,var(--brand)_16%,transparent)] via-background to-[color-mix(in_oklab,var(--accent-cyan)_12%,transparent)] p-3 shadow-inner">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--brand)]">Preview</div>
-                        <p className="mt-2 text-sm font-semibold text-foreground">{flashcards[0].question}</p>
-                        <p className="mt-1 text-sm text-muted-foreground">{flashcards[0].answer}</p>
+                      <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
+                        {flashcards.slice(0, 3).map((card, index) => (
+                          <div key={`${card.question}-${index}`} className="rounded-2xl border border-[var(--brand)]/20 bg-gradient-to-br from-[color-mix(in_oklab,var(--brand)_12%,transparent)] via-background to-[color-mix(in_oklab,var(--accent-cyan)_8%,transparent)] p-3 shadow-inner">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brand)]">Card {index + 1}</div>
+                            <p className="mt-1.5 text-sm font-semibold text-foreground">{card.question}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{card.answer}</p>
+                          </div>
+                        ))}
                       </div>
                       <div className="flex items-center justify-between rounded-2xl bg-[color-mix(in_oklab,var(--brand)_10%,transparent)] px-3 py-2 text-sm">
                         <span className="font-medium text-foreground">{flashcards.length} cards ready</span>
